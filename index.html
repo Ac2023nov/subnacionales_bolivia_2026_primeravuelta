@@ -1,0 +1,1571 @@
+<html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados Electorales - Bolivia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #861616;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 2.5rem;
+        }
+
+        .carousel-container {
+            position: relative;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .carousel {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 20px;
+        }
+
+        .department-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #237618, #050838);
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: rgb(208, 206, 206);
+        }
+
+        .department-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .department-stats {
+            text-align: right;
+        }
+
+        .percentage {
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .chart-container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bar-label {
+            min-width: 180px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #333;
+            text-align: right;
+            padding-right: 10px;
+        }
+
+        .bar-wrapper {
+            flex: 1;
+            background: #e0e0e0;
+            border-radius: 8px;
+            height: 35px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar {
+            height: 100%;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: width 0.8s ease-in-out;
+            min-width: fit-content;
+        }
+
+        .bar-value {
+            white-space: nowrap;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(90deg, #e94560, #0f3460);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233,69,96,0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233,69,96,0.6);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #e94560;
+            transform: scale(1.3);
+        }
+
+        .legend {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px 15px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .bar-label {
+                min-width: 120px;
+                font-size: 0.75rem;
+            }
+            
+            .bar {
+                font-size: 0.75rem;
+            }
+            
+            .department-name {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗳️ Resultados Electorales por Departamento</h1>
+        
+        <div class="carousel-container">
+            <div class="carousel">
+                <div class="carousel-track" id="carouselTrack" style="transform: translateX(-600%);">
+                <div class="carousel-slide">
+                    <div class="department-header">
+                        <div class="department-name">📍 Santa Cruz</div>
+                        <div class="department-stats">
+                            <div class="percentage">📊 97% escrutado</div>
+                            <div style="margin-top: 5px; font-size: 0.9rem;">
+                                👥 2.000.141 habilitados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            
+                    <div class="bar-item">
+                        <div class="bar-label">MTS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 13.366970388222304%; background: #3498db;">
+                                <span class="bar-value">62.231</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">CREEMOS - PATRIA</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 72.69491663766921%; background: #9b59b6;">
+                                <span class="bar-value">338.437</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">DEMOCRATAS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 24.357222945368783%; background: #2ecc71;">
+                                <span class="bar-value">113.397</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">FP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 4.606944784538125%; background: #f39c12;">
+                                <span class="bar-value">21.448</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">A-UPP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 2.6473608014468657%; background: #1abc9c;">
+                                <span class="bar-value">12.325</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">LIBRE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 93.54387638060135%; background: #e67e22;">
+                                <span class="bar-value">435.501</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">NGP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 4.818304056637412%; background: #34495e;">
+                                <span class="bar-value">22.432</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">SPT</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 89.07547502137221%; background: #16a085;">
+                                <span class="bar-value">414.698</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PSC</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 6.665979319440328%; background: #27ae60;">
+                                <span class="bar-value">31.034</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">TODOS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 12.86563650501119%; background: #2980b9;">
+                                <span class="bar-value">59.897</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PDC</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 4.97961585881888%; background: #8e44ad;">
+                                <span class="bar-value">23.183</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">Voto Blanco+Nulo+NoEmitido</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 100%;background: #bd062e;">
+                                <span class="bar-value">465.558</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="carousel-slide">
+                    <div class="department-header">
+                        <div class="department-name">📍 La Paz</div>
+                        <div class="department-stats">
+                            <div class="percentage">📊 100% escrutado</div>
+                            <div style="margin-top: 5px; font-size: 0.9rem;">
+                                👥 2.023.882 habilitados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            
+                    <div class="bar-item">
+                        <div class="bar-label">PDC</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 7.711579676811955%; background: #3498db;">
+                                <span class="bar-value">49.187</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">VENCEREMOS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 17.413178684702736%; background: #9b59b6;">
+                                <span class="bar-value">111.067</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">JALLALLA LP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 6.469718562695878%; background: #2ecc71;">
+                                <span class="bar-value">41.266</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">IH</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 18.95809718217778%; background: #f39c12;">
+                                <span class="bar-value">120.921</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PATRIA-SOL</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 43.49398667049212%; background: #1abc9c;">
+                                <span class="bar-value">277.419</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">FRI</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 19.069881928341744%; background: #e67e22;">
+                                <span class="bar-value">121.634</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">SPBC</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 3.9671826324445427%; background: #34495e;">
+                                <span class="bar-value">25.304</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">ASP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 13.685086848751945%; background: #16a085;">
+                                <span class="bar-value">87.288</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">APB-SUMATE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 5.645835195105929%; background: #27ae60;">
+                                <span class="bar-value">36.011</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">M.P.S.</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 6.686232916766614%; background: #2980b9;">
+                                <span class="bar-value">42.647</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">A-UPP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 6.220750572642055%; background: #8e44ad;">
+                                <span class="bar-value">39.678</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">UNIDOS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 14.241345305119053%; background: #f1c40f;">
+                                <span class="bar-value">90.836</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">NGP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 4.42513949576143%; background: #d35400;">
+                                <span class="bar-value">28.225</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">LIBRE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 13.490051471153109%; background: #c0392b;">
+                                <span class="bar-value">86.044</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">Voto Blanco+Nulo+NoEmitido</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 100%;background: #bd062e;">
+                                <span class="bar-value">637.833</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="carousel-slide">
+                    <div class="department-header">
+                        <div class="department-name">📍 Cochabamba</div>
+                        <div class="department-stats">
+                            <div class="percentage">📊 100% escrutado</div>
+                            <div style="margin-top: 5px; font-size: 0.9rem;">
+                                👥 1.407.069 habilitados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            
+                    <div class="bar-item">
+                        <div class="bar-label">SOLUCIONES-CON-TODOS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 8.372383044259985%; background: #3498db;">
+                                <span class="bar-value">35.716</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PATRIA-UNIDOS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 11.197558328430143%; background: #9b59b6;">
+                                <span class="bar-value">47.768</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">LIBRE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 10.250988647258628%; background: #2ecc71;">
+                                <span class="bar-value">43.730</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">MTS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 35.157163854071676%; background: #f39c12;">
+                                <span class="bar-value">149.978</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">UNIDOS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 4.761681509073051%; background: #1abc9c;">
+                                <span class="bar-value">20.313</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">NGP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 12.034655983572163%; background: #e67e22;">
+                                <span class="bar-value">51.339</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PDC</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 3.333388030277103%; background: #34495e;">
+                                <span class="bar-value">14.220</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">FRI</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 4.35473624743022%; background: #16a085;">
+                                <span class="bar-value">18.577</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">A-UPP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 100%; background: #27ae60;">
+                                <span class="bar-value">426.593</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">APB-SUMATE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 57.852566732224865%; background: #2980b9;">
+                                <span class="bar-value">246.795</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">Voto Blanco+Nulo+NoEmitido</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 82.52362321932146%;background: #bd062e;">
+                                <span class="bar-value">352.040</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="carousel-slide">
+                    <div class="department-header">
+                        <div class="department-name">📍 Oruro</div>
+                        <div class="department-stats">
+                            <div class="percentage">📊 100% escrutado</div>
+                            <div style="margin-top: 5px; font-size: 0.9rem;">
+                                👥 359.376 habilitados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            
+                    <div class="bar-item">
+                        <div class="bar-label">MTS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 13.079563236476496%; background: #3498db;">
+                                <span class="bar-value">15.129</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">SOMOS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 12.587642324218242%; background: #9b59b6;">
+                                <span class="bar-value">14.560</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">UN</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 4.98577838487408%; background: #2ecc71;">
+                                <span class="bar-value">5.767</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">JACHAKISASOLFESORC</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 74.33884619042267%; background: #f39c12;">
+                                <span class="bar-value">85.987</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">P.P.</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 7.994363226102068%; background: #1abc9c;">
+                                <span class="bar-value">9.247</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">AORA</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 14.996239268948466%; background: #e67e22;">
+                                <span class="bar-value">17.346</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">NGP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 15.283265179088607%; background: #34495e;">
+                                <span class="bar-value">17.678</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PATRIA-ORURO</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 23.288002835677666%; background: #16a085;">
+                                <span class="bar-value">26.937</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">LIBRE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 12.971496252236985%; background: #27ae60;">
+                                <span class="bar-value">15.004</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">FRI</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 2.43107487745204%; background: #2980b9;">
+                                <span class="bar-value">2.812</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">APB-SUMATE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 3.7719700178958924%; background: #8e44ad;">
+                                <span class="bar-value">4.363</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">A-UPP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 16.527332301653857%; background: #f1c40f;">
+                                <span class="bar-value">19.117</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PDC</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 8.43787012942102%; background: #d35400;">
+                                <span class="bar-value">9.760</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">Voto Blanco+Nulo+NoEmitido</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 100%;background: #bd062e;">
+                                <span class="bar-value">115.669</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="carousel-slide">
+                    <div class="department-header">
+                        <div class="department-name">📍 Potosí</div>
+                        <div class="department-stats">
+                            <div class="percentage">📊 100% escrutado</div>
+                            <div style="margin-top: 5px; font-size: 0.9rem;">
+                                👥 481.457 habilitados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            
+                    <div class="bar-item">
+                        <div class="bar-label">MTS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 16.19198243297999%; background: #3498db;">
+                                <span class="bar-value">24.776</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PATRIA-UNIDOS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 43.096710104957715%; background: #9b59b6;">
+                                <span class="bar-value">65.944</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">A.S.</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 90.46557831309553%; background: #2ecc71;">
+                                <span class="bar-value">138.425</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">MNR</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 2.239664344439071%; background: #f39c12;">
+                                <span class="bar-value">3.427</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">NGP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 4.157135948344596%; background: #1abc9c;">
+                                <span class="bar-value">6.361</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">APP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 29.085573869057736%; background: #e67e22;">
+                                <span class="bar-value">44.505</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">LIBRE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 3.3911929627354356%; background: #34495e;">
+                                <span class="bar-value">5.189</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">DEMOCRATAS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 2.797783209379534%; background: #16a085;">
+                                <span class="bar-value">4.281</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">A-UPP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 7.769223731161855%; background: #27ae60;">
+                                <span class="bar-value">11.888</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">APB-SUMATE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 3.5395454010744114%; background: #2980b9;">
+                                <span class="bar-value">5.416</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">UN</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 3.242186989425804%; background: #8e44ad;">
+                                <span class="bar-value">4.961</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">CAOP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 5.719738063183761%; background: #f1c40f;">
+                                <span class="bar-value">8.752</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PDC</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 2.952670997425072%; background: #d35400;">
+                                <span class="bar-value">4.518</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">Voto Blanco+Nulo+NoEmitido</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 100%;background: #bd062e;">
+                                <span class="bar-value">153.014</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="carousel-slide">
+                    <div class="department-header">
+                        <div class="department-name">📍 Chuquisaca</div>
+                        <div class="department-stats">
+                            <div class="percentage">📊 100% escrutado</div>
+                            <div style="margin-top: 5px; font-size: 0.9rem;">
+                                👥 370.918 habilitados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            
+                    <div class="bar-item">
+                        <div class="bar-label">AGN</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 74.33655312658871%; background: #3498db;">
+                                <span class="bar-value">87.732</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">APB-SUMATE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 17.22928317234367%; background: #9b59b6;">
+                                <span class="bar-value">20.334</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">NGP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 7.04626334519573%; background: #2ecc71;">
+                                <span class="bar-value">8.316</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PATRIA-UNIDOS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 72.86646331130316%; background: #f39c12;">
+                                <span class="bar-value">85.997</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">MTS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 12.708015590577867%; background: #1abc9c;">
+                                <span class="bar-value">14.998</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">XS-CH</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 8.182511438739198%; background: #e67e22;">
+                                <span class="bar-value">9.657</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">A-UPP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 16.885273682426707%; background: #34495e;">
+                                <span class="bar-value">19.928</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PDC</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 5.029655990510083%; background: #16a085;">
+                                <span class="bar-value">5.936</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">Voto Blanco+Nulo+NoEmitido</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 100%;background: #bd062e;">
+                                <span class="bar-value">118.020</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="carousel-slide">
+                    <div class="department-header">
+                        <div class="department-name">📍 Tarija</div>
+                        <div class="department-stats">
+                            <div class="percentage">📊 100% escrutado</div>
+                            <div style="margin-top: 5px; font-size: 0.9rem;">
+                                👥 381.657 habilitados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            
+                    <div class="bar-item">
+                        <div class="bar-label">A-UPP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 8.096635030198447%; background: #3498db;">
+                                <span class="bar-value">9.384</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">APB-SUMATE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 4.5823986194995685%; background: #9b59b6;">
+                                <span class="bar-value">5.311</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PATRIA</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 81.97670405522001%; background: #2ecc71;">
+                                <span class="bar-value">95.011</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">MTS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 14.462467644521137%; background: #f39c12;">
+                                <span class="bar-value">16.762</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">NGP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 13.285591026747195%; background: #1abc9c;">
+                                <span class="bar-value">15.398</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">CDC</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 65.1397756686799%; background: #e67e22;">
+                                <span class="bar-value">75.497</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PDC</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 27.732528041415012%; background: #34495e;">
+                                <span class="bar-value">32.142</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">ISA</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 14.022433132010354%; background: #16a085;">
+                                <span class="bar-value">16.252</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">Voto Blanco+Nulo+NoEmitido</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 100%;background: #bd062e;">
+                                <span class="bar-value">115.900</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="carousel-slide">
+                    <div class="department-header">
+                        <div class="department-name">📍 Pando</div>
+                        <div class="department-stats">
+                            <div class="percentage">📊 100% escrutado</div>
+                            <div style="margin-top: 5px; font-size: 0.9rem;">
+                                👥 12.576 habilitados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            
+                    <div class="bar-item">
+                        <div class="bar-label">UPP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 15.563053563897089%; background: #3498db;">
+                                <span class="bar-value">1.107</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">MDA</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 19.96344720933502%; background: #9b59b6;">
+                                <span class="bar-value">1.420</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">LIBRE-PANDO</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 14.902291578799382%; background: #2ecc71;">
+                                <span class="bar-value">1.060</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">FRI</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 26.37424434134683%; background: #f39c12;">
+                                <span class="bar-value">1.876</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">Voto Blanco+Nulo+NoEmitido</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 100%;background: #bd062e;">
+                                <span class="bar-value">7.113</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="carousel-slide">
+                    <div class="department-header">
+                        <div class="department-name">📍 Beni</div>
+                        <div class="department-stats">
+                            <div class="percentage">📊 100% escrutado</div>
+                            <div style="margin-top: 5px; font-size: 0.9rem;">
+                                👥 289.397 habilitados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            
+                    <div class="bar-item">
+                        <div class="bar-label">TUFE</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 27.703181685501022%; background: #3498db;">
+                                <span class="bar-value">26.574</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">A-UPP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 7.107710270630917%; background: #9b59b6;">
+                                <span class="bar-value">6.818</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">MTS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 8.765272507401694%; background: #2ecc71;">
+                                <span class="bar-value">8.408</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">MNR</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 40.5810850256453%; background: #f39c12;">
+                                <span class="bar-value">38.927</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">DESPIERTA</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 32.14523998165214%; background: #1abc9c;">
+                                <span class="bar-value">30.835</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">CPM-B</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 7.347483424377632%; background: #e67e22;">
+                                <span class="bar-value">7.048</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">PATRIA-UNIDOS</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 73.73441474500646%; background: #34495e;">
+                                <span class="bar-value">70.729</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">NGP</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 4.30966181560402%; background: #16a085;">
+                                <span class="bar-value">4.134</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="bar-item">
+                        <div class="bar-label">Voto Blanco+Nulo+NoEmitido</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: 100%;background: #bd062e;">
+                                <span class="bar-value">95.924</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+            
+            <div class="carousel-nav">
+                <button class="nav-btn" id="prevBtn" onclick="moveSlide(-1)">◀ Anterior</button>
+                <button class="nav-btn" id="nextBtn" onclick="moveSlide(1)">Siguiente ▶</button>
+            </div>
+            
+            <div class="carousel-dots" id="carouselDots"><div class="dot" onclick="goToSlide(0)"></div><div class="dot" onclick="goToSlide(1)"></div><div class="dot" onclick="goToSlide(2)"></div><div class="dot" onclick="goToSlide(3)"></div><div class="dot" onclick="goToSlide(4)"></div><div class="dot" onclick="goToSlide(5)"></div><div class="dot active" onclick="goToSlide(6)"></div><div class="dot" onclick="goToSlide(7)"></div><div class="dot" onclick="goToSlide(8)"></div></div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ce1401;"></div>
+                    <span>Voto Blanco+Nulo+NoEmitido</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(90deg, #3498db, #9b59b6);"></div>
+                    <span>Partidos Políticos</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const data = {
+            "departamentos": [
+                {
+                    "nombre": "Santa Cruz",
+                    "porcentaje": 97,
+                    "inscritosHabilitados": 2000141,
+                    "resultados": {
+                        "MTS": 62231,
+                        "CREEMOS - PATRIA": 338437,
+                        "DEMOCRATAS": 113397,
+                        "FP": 21448,
+                        "A-UPP": 12325,
+                        "LIBRE": 435501,
+                        "NGP": 22432,
+                        "SPT": 414698,
+                        "PSC": 31034,
+                        "TODOS": 59897,
+                        "PDC": 23183,
+                        "Voto Blanco+Nulo+NoEmitido": 465558
+                    }
+                },
+                {
+                    "nombre": "La Paz",
+                    "porcentaje": 100,
+                    "inscritosHabilitados": 2023882,
+                    "resultados": {
+                        "PDC": 49187,
+                        "VENCEREMOS": 111067,
+                        "JALLALLA LP": 41266,
+                        "IH": 120921,
+                        "PATRIA-SOL": 277419,
+                        "FRI": 121634,
+                        "SPBC": 25304,
+                        "ASP": 87288,
+                        "APB-SUMATE": 36011,
+                        "M.P.S.": 42647,
+                        "A-UPP": 39678,
+                        "UNIDOS": 90836,
+                        "NGP": 28225,
+                        "LIBRE": 86044,
+                        "Voto Blanco+Nulo+NoEmitido": 637833
+                    }
+                },
+                {
+                    "nombre": "Cochabamba",
+                    "porcentaje": 100,
+                    "inscritosHabilitados": 1407069,
+                    "resultados": {
+                        "SOLUCIONES-CON-TODOS": 35716,
+                        "PATRIA-UNIDOS": 47768,
+                        "LIBRE": 43730,
+                        "MTS": 149978,
+                        "UNIDOS": 20313,
+                        "NGP": 51339,
+                        "PDC": 14220,
+                        "FRI": 18577,
+                        "A-UPP": 426593,
+                        "APB-SUMATE": 246795,
+                        "Voto Blanco+Nulo+NoEmitido": 352040
+                    }
+                },
+                {
+                    "nombre": "Oruro",
+                    "porcentaje": 100,
+                    "inscritosHabilitados": 359376,
+                    "resultados": {
+                        "MTS": 15129,
+                        "SOMOS": 14560,
+                        "UN": 5767,
+                        "JACHAKISASOLFESORC": 85987,
+                        "P.P.": 9247,
+                        "AORA": 17346,
+                        "NGP": 17678,
+                        "PATRIA-ORURO": 26937,
+                        "LIBRE": 15004,
+                        "FRI": 2812,
+                        "APB-SUMATE": 4363,
+                        "A-UPP": 19117,
+                        "PDC": 9760,
+                        "Voto Blanco+Nulo+NoEmitido": 115669
+                    }
+                },
+                {
+                    "nombre": "Potosí",
+                    "porcentaje": 100,
+                    "inscritosHabilitados": 481457,
+                    "resultados": {
+                        "MTS": 24776,
+                        "PATRIA-UNIDOS": 65944,
+                        "A.S.": 138425,
+                        "MNR": 3427,
+                        "NGP": 6361,
+                        "APP": 44505,
+                        "LIBRE": 5189,
+                        "DEMOCRATAS": 4281,
+                        "A-UPP": 11888,
+                        "APB-SUMATE": 5416,
+                        "UN": 4961,
+                        "CAOP": 8752,
+                        "PDC": 4518,
+                        "Voto Blanco+Nulo+NoEmitido": 153014
+                    }
+                },
+                {
+                    "nombre": "Chuquisaca",
+                    "porcentaje": 100,
+                    "inscritosHabilitados": 370918,
+                    "resultados": {
+                        "AGN": 87732,
+                        "APB-SUMATE": 20334,
+                        "NGP": 8316,
+                        "PATRIA-UNIDOS": 85997,
+                        "MTS": 14998,
+                        "XS-CH": 9657,
+                        "A-UPP": 19928,
+                        "PDC": 5936,
+                        "Voto Blanco+Nulo+NoEmitido": 118020
+                    }
+                },
+                {
+                    "nombre": "Tarija",
+                    "porcentaje": 100,
+                    "inscritosHabilitados": 381657,
+                    "resultados": {
+                        "A-UPP": 9384,
+                        "APB-SUMATE": 5311,
+                        "PATRIA": 95011,
+                        "MTS": 16762,
+                        "NGP": 15398,
+                        "CDC": 75497,
+                        "PDC": 32142,
+                        "ISA": 16252,
+                        "Voto Blanco+Nulo+NoEmitido": 115900
+                    }
+                },
+                {
+                    "nombre": "Pando",
+                    "porcentaje": 100,
+                    "inscritosHabilitados": 12576,
+                    "resultados": {
+                        "UPP": 1107,
+                        "MDA": 1420,
+                        "LIBRE-PANDO": 1060,
+                        "FRI": 1876,
+                        "Voto Blanco+Nulo+NoEmitido": 7113
+                    }
+                },
+                {
+                    "nombre": "Beni",
+                    "porcentaje": 100,
+                    "inscritosHabilitados": 289397,
+                    "resultados": {
+                        "TUFE": 26574,
+                        "A-UPP": 6818,
+                        "MTS": 8408,
+                        "MNR": 38927,
+                        "DESPIERTA": 30835,
+                        "CPM-B": 7048,
+                        "PATRIA-UNIDOS": 70729,
+                        "NGP": 4134,
+                        "Voto Blanco+Nulo+NoEmitido": 95924
+                    }
+                }
+            ]
+        };
+
+        let currentSlide = 0;
+        const totalSlides = data.departamentos.length;
+
+        function getColor(index, isBlankVote) {
+            if (isBlankVote) {
+                return '#e74c3c';
+            }
+            const colors = [
+                '#3498db', '#9b59b6', '#2ecc71', '#f39c12', '#1abc9c',
+                '#e67e22', '#34495e', '#16a085', '#27ae60', '#2980b9',
+                '#8e44ad', '#f1c40f', '#d35400', '#c0392b', '#7f8c8d'
+            ];
+            return colors[index % colors.length];
+        }
+
+        function formatNumber(num) {
+            return num.toLocaleString('es-BO');
+        }
+
+        function createSlide(departamento, index) {
+            const resultados = Object.entries(departamento.resultados);
+            const maxVotes = Math.max(...resultados.map(([_, v]) => v));
+            
+            let barsHTML = '';
+            resultados.forEach(([partido, votos], i) => {
+                const isBlankVote = partido === 'Voto Blanco+Nulo+NoEmitido';
+                const width = (votos / maxVotes) * 100;
+                const color = getColor(i, isBlankVote);
+                
+                barsHTML += `
+                    <div class="bar-item">
+                        <div class="bar-label">${partido}</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: ${width}%; background: ${color};">
+                                <span class="bar-value">${formatNumber(votos)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            return `
+                <div class="carousel-slide">
+                    <div class="department-header">
+                        <div class="department-name">📍 ${departamento.nombre}</div>
+                        <div class="department-stats">
+                            <div class="percentage">📊 ${departamento.porcentaje}% escrutado</div>
+                            <div style="margin-top: 5px; font-size: 0.9rem;">
+                                👥 ${formatNumber(departamento.inscritosHabilitados)} habilitados
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            ${barsHTML}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initCarousel() {
+            const track = document.getElementById('carouselTrack');
+            const dotsContainer = document.getElementById('carouselDots');
+            
+            track.innerHTML = data.departamentos.map((dept, index) => createSlide(dept, index)).join('');
+            
+            dotsContainer.innerHTML = data.departamentos.map((_, index) => 
+                `<div class="dot ${index === 0 ? 'active' : ''}" onclick="goToSlide(${index})"></div>`
+            ).join('');
+            
+            updateNavButtons();
+        }
+
+        function updateCarousel() {
+            const track = document.getElementById('carouselTrack');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+            
+            updateNavButtons();
+        }
+
+        function updateNavButtons() {
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // Initialize
+        initCarousel();
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') moveSlide(-1);
+            if (e.key === 'ArrowRight') moveSlide(1);
+        });
+    </script>
+
+</body></html>
